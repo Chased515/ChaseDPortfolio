@@ -1,0 +1,441 @@
+
+/* ========================================
+   GLOBAL VARIABLES
+   Edit these values to update typography
+   consistently across every page.
+======================================== */
+
+:root {
+  /* Site colors */
+  --bg: #07334b;
+  --nav: #1c2838;
+  --text: #f0f5f7;
+  --muted: #c5e5ed;
+  --accent: #ffe000;
+  --teal: #00b3b3;
+  --purple: #201951;
+  --blue: #526fba;
+
+  /* Global content widths */
+  --content: 1000px;
+  --wide-content: 1400px;
+
+  /* Shared typography */
+  --font-heading: Arial, sans-serif;
+  --font-body: Arial, sans-serif;
+
+  /* Heading sizes */
+  --heading-1: clamp(32px, 4vw, 40px);
+  --heading-2: 30px;
+  --heading-3: 26px;
+  --heading-4: 20px;
+
+  /* Body text sizes */
+  --text-body: 16px;
+  --text-small: 14px;
+
+  /* Font weights */
+  --heading-weight: 700;
+  --body-weight: 700;
+
+  /* Line heights */
+  --heading-line: 1.3;
+  --heading-3-line: 1.4;
+  --text-line: 1.6;
+
+  /* Default text colors */
+  --heading-color: var(--text);
+  --body-color: var(--text);
+}
+
+
+/* ========================================
+   GLOBAL RESET & TYPOGRAPHY
+======================================== */
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  margin: 0;
+  padding-top: 80px;
+
+  color: var(--body-color);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--body-weight);
+  line-height: var(--text-line);
+
+  background: var(--bg) url("../files/images/backgrounds/Triangle_1.png") center top / cover fixed;
+}
+
+
+/* GLOBAL HEADINGS */
+
+h1,
+h2,
+h3,
+h4 {
+  margin-top: 0;
+  color: var(--heading-color);
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+}
+
+h1 {
+  font-size: var(--heading-1);
+  line-height: var(--heading-line);
+}
+
+h2 {
+  font-size: var(--heading-2);
+  line-height: var(--heading-line);
+}
+
+h3 {
+  font-size: var(--heading-3);
+  line-height: var(--heading-3-line);
+}
+
+h4 {
+  font-size: var(--heading-4);
+  line-height: var(--heading-line);
+}
+
+
+/* GLOBAL PARAGRAPHS */
+
+p {
+  color: var(--body-color);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--body-weight);
+  line-height: var(--text-line);
+}
+
+
+/* REUSABLE SECTION SUBTITLE */
+
+.section-subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 17px;
+  font-weight: var(--body-weight);
+  line-height: 1.5;
+}
+
+
+/* LINKS & IMAGES */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+
+/* ========================================
+   GLOBAL SNOW EFFECT LAYER
+======================================== */
+
+#stars {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+
+/* ========================================
+   GLOBAL TOP NAVIGATION
+======================================== */
+
+.top-nav {
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 80px;
+  padding: 0 4% 0 10px;
+  background: var(--nav);
+}
+
+
+/* LOGO */
+
+.top-nav img {
+  width: 80px;
+  height: 44px;
+  object-fit: contain;
+  transition: transform .3s ease;
+}
+
+.top-nav img:hover {
+  transform: scale(1.15);
+}
+
+
+/* NAVIGATION LINKS */
+
+.top-nav div {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.top-nav a {
+  position: relative;
+  z-index: 11;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: clamp(12px, 1.5vw, 21px);
+  font-weight: var(--body-weight);
+  transition: color .3s ease;
+}
+
+.top-nav a:hover {
+  color: var(--accent);
+}
+
+
+/* ========================================
+   MAIN CONTENT & SECTIONS
+======================================== */
+
+main,
+section,
+#contact {
+  position: relative;
+  z-index: auto;
+}
+
+section {
+  max-width: var(--content);
+  margin: auto;
+  padding: 32px 16px;
+  text-align: center;
+  scroll-margin-top: 60px;
+}
+
+section > * {
+  position: relative;
+  z-index: 6;
+}
+
+section h2 {
+  margin: 0 0 20px;
+}
+
+
+/* ========================================
+   GLOBAL FOOTER
+======================================== */
+
+footer {
+  padding: 30px 24px 25px;
+  background: var(--nav);
+  color: var(--muted);
+  text-align: center;
+}
+
+footer > * {
+  position: relative;
+  z-index: 6;
+}
+
+footer h2 {
+  margin: 0 0 24px;
+  color: var(--accent);
+  font-size: 32px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 36px;
+}
+
+.footer-links a {
+  position: relative;
+  z-index: 7;
+  color: var(--teal);
+  font-size: 19px;
+  font-weight: var(--body-weight);
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+footer p {
+  margin: 35px 0 0;
+  padding-bottom: 0;
+  color: var(--muted);
+  font-size: var(--text-small);
+  font-weight: var(--body-weight);
+}
+
+
+/* ========================================
+   BACK TO MAIN PAGE BUTTON
+======================================== */
+
+.back-home-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 35px auto;
+  text-align: center;
+}
+
+.back-home-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border: 3px solid var(--blue);
+  border-radius: 24px;
+  background: var(--muted);
+  color: var(--blue);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: var(--body-weight);
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.back-home-button:hover {
+  background: #13c4d1;
+}
+
+.back-home-arrow {
+  transition: transform 0.25s ease;
+}
+
+.back-home-button:hover .back-home-arrow {
+  transform: translateX(-4px);
+}
+
+
+/* ========================================
+   MOBILE STYLES
+======================================== */
+
+@media (max-width: 480px) {
+
+  /* TOP NAVIGATION */
+
+  .top-nav {
+    padding-right: 12px;
+  }
+
+  .top-nav img {
+    width: 80px;
+  }
+
+  .top-nav div {
+    gap: 25px;
+  }
+
+  .top-nav a {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+
+  /* SECTION TYPOGRAPHY */
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 700;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  h3 {
+    font-size: 22px;
+  }
+
+  p {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .section-subtitle {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+
+  /* OTHER BODY TEXT */
+
+  body,
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  label {
+    font-weight: 700;
+  }
+
+
+  /* FOOTER */
+
+  footer h2 {
+    font-size: 23px;
+  }
+
+  .footer-links {
+    gap: 18px;
+  }
+
+  .footer-links a {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  footer p {
+    font-weight: 700;
+  }
+
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto;
+    animation: none;
+    transition: none;
+  }
+
+}

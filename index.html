@@ -1,143 +1,325 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chase DiMarzio Portfolio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chase DiMarzio | Portfolio</title>
 
-  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="style.css">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/experience.css">
+  <link rel="stylesheet" href="css/software-skills.css">
 </head>
 
 <body>
 
-  <!-- Starry Background Canvas -->
-  <canvas id="starCanvas"></canvas>
+  <!-- TOP NAV -->
+  <nav class="top-nav">
+    <a href="index.html" aria-label="Home">
+      <img src="files/icons/Logo.png" alt="Home">
+    </a>
+    <div>
+      <a href="about.html">ABOUT</a>
+      <a href="#projects">WORK</a>
+      <a href="files/resume.pdf" target="_blank" rel="noopener">RESUME</a>
+    </div>
+  </nav>
 
-  <!-- Top Banner -->
+  <canvas id="stars" aria-hidden="true"></canvas>
   <div class="banner"></div>
 
+  <!-- HEADER -->
   <header>
-    <img src="files/Logos_Designs.png" alt="Chase DiMarzio Logo" class="logo">
-    <h1>Chase DiMarzio</h1>
-    <p>Developer | Programmer | Designer | Artist</p>
+    <img src="files/icons/Logo.png" alt="Chase DiMarzio Logo" class="logo">
 
-    <!-- Navigation -->
-    <nav>
-      <a href="#projects">Projects</a>
+    <p>
+      <span class="header-name">
+        <span class="name-chase">Chase</span>
+        <span class="name-dimarzio">DiMarzio</span>
+      </span>
+      <span class="header-title">
+        <span class="tagline-star">✦</span>
+        Developer <span class="divider">|</span>
+        Programmer <span class="divider">|</span>
+        Designer <span class="divider">|</span>
+        Artist
+        <span class="tagline-star">✦</span>
+      </span>
+    </p>
+
+    <nav class="main-nav">
+      <a href="#projects">Design Work</a>
       <a href="#contact">Contact</a>
       <a href="about.html">About</a>
-      <a href="files/resume.pdf" target="_blank">Resume</a>
+      <a href="files/resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
 
-    <!-- Social Links aligned under nav -->
     <div class="social-links">
-      <a href="https://www.artstation.com/ogchased" target="_blank"><i class="fa-brands fa-artstation"></i></a>
-      <a href="https://linktr.ee/Chased515" target="_blank"><i class="fa-solid fa-tree"></i></a>
-      <a href="https://www.linkedin.com/in/chase-dimarzio/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
-      <a href="https://chased515.itch.io/" target="_blank"><i class="fa-solid fa-store"></i></a>
+      <a href="https://www.artstation.com/ogchased" aria-label="ArtStation" target="_blank" rel="noopener"><i class="fa-brands fa-artstation"></i></a>
+      <a href="https://linktr.ee/Chased515" aria-label="Linktree" target="_blank" rel="noopener"><i class="fa-solid fa-tree"></i></a>
+      <a href="https://www.linkedin.com/in/chase-dimarzio/" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="https://chased515.itch.io/" aria-label="Itch.io" target="_blank" rel="noopener"><i class="fa-solid fa-store"></i></a>
     </div>
   </header>
 
-  <!-- Projects Section -->
-  <section id="projects">
-    <h2>Projects</h2>
-      <div class="demo-reel-container">
-        <video autoplay muted controls loop playsinline preload="auto">
+  <main>
+
+    <!-- DESIGN WORK -->
+    <section id="projects">
+
+      <div class="featured-title section-title">
+        <h2>DEMO REEL</h2>
+        <p>Featured Creative Work</p>
+      </div>
+
+      <div class="video">
+        <video controls preload="metadata" playsinline>
           <source src="files/Demo Reel_12_MB.mp4" type="video/mp4">
+          Your browser does not support video playback.
         </video>
       </div>
-    <div class="projects">
-      <a href="https://www.artstation.com/artwork/y4nRKK" target="_blank" class="project-card">
-        <img src="files/Can.PNG" alt="Canned Life">
-        <div class="overlay">Canned Life</div>
-      </a>
-      <a href="https://www.artstation.com/artwork/vDK5zD" target="_blank" class="project-card">
-        <img src="files/BucketBot.PNG" alt="Bucketbot">
-        <div class="overlay">Bucketbot</div>
-      </a>
-      <a href="https://www.artstation.com/artwork/98gbJq" target="_blank" class="project-card">
-        <img src="files/Lake.PNG" alt="Lake Scene">
-        <div class="overlay">Lake Scene</div>
-      </a>
-      <a href="https://www.artstation.com/artwork/QK6mQl" target="_blank" class="project-card">
-        <img src="files/HPGirl.PNG" alt="Girl Model">
-        <div class="overlay">Girl Model</div>
-      </a>
-    </div>
-  </section>
 
-  <!-- Contact Section -->
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>Send me a message below — I’ll get back to you soon!</p>
+      <div class="design-title section-title">
+        <h2>DESIGN WORK</h2>
+        <p>Take a Look at What I’ve Been Building</p>
+      </div>
 
-    <form action="https://formsubmit.co/8db7826fe744d123d4db35fa577990bc" method="POST">
-      <input type="text" name="_honey" style="display: none">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="https://chased515.github.io/ChaseDPortfolio/success.html">
+      <div class="design-grid">
 
-      <input type="text" name="name" placeholder="Your Name" required>
-      <input type="email" name="email" placeholder="Your Email" required>
-      <textarea name="message" rows="6" placeholder="Your Message" required></textarea>
-      <button type="submit">Send Message</button>
-    </form>
-  </section>
+        <a class="design-card digital-card" href="digital-design.html">
+          <img src="files/images/DigitalDesign/HandScan02_Polyworks_1.png" alt="Digital design project" loading="lazy">
+          <div class="design-info">
+            <h3>DIGITAL DESIGN</h3>
+            <p>Design work for businesses, commission, and individuals.</p>
+          </div>
+        </a>
 
+        <a class="design-card three-d-card" href="3d-design.html">
+          <img src="files/images/3DDesign/BucketBot.PNG" alt="3D modeling and character design" loading="lazy">
+          <div class="design-info">
+            <h3>3D DESIGN</h3>
+            <p>Modeling, texturing, sculpting, rendering, rigging, and animation.</p>
+          </div>
+        </a>
+
+        <a class="design-card game-card" href="game-design.html">
+          <img src="files/images/GameDesign/OneCandle.png" alt="Game design and environment project" loading="lazy">
+          <div class="design-info">
+            <h3>GAME DESIGN</h3>
+            <p>Programming, pixel art, 3D design, storytelling, and gameplay.</p>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+
+      <div class="experience-title section-title">
+        <h2>EXPERIENCE</h2>
+        <p>My Professional Journey</p>
+      </div>
+      <div class="experience-timeline">
+
+        <div class="timeline-rail">
+          <div class="timeline-progress"></div>
+          <div class="timeline-marker"></div>
+        </div>
+
+        <article class="experience-item active" data-level="1">
+          <div class="xp-label">500 XP</div>
+
+          <div class="experience-card">
+            <button class="experience-toggle" aria-expanded="true">
+              <span class="experience-heading">
+                <strong>CAD Intern</strong>
+                <span class="company">Johnson Atelier</span>
+                <span class="experience-meta">🗓️ Jun 2026 – August 2026 &nbsp; 📍 New York, NY</span>
+              </span>
+              <span class="expand-icon" aria-hidden="true">+</span>
+            </button>
+
+            <div class="experience-details">
+              <ul>
+                <li>Partnered with team members to support CAD and 3D modeling projects.</li>
+                <li>Designed and refined models to meet project requirements.</li>
+                <li>Communicated with team members to coordinate project progress.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="level-badge" aria-label="Level 1">
+            <div class="badge-number">1</div>
+            <span>LEVEL</span>
+          </div>
+        </article>
+
+        <article class="experience-item" data-level="2">
+          <div class="xp-label">1,000 XP</div>
+
+          <div class="experience-card">
+            <button class="experience-toggle" aria-expanded="false">
+              <span class="experience-heading">
+                <strong>Freelance Creative Worker</strong>
+                <span class="company">Fiverr</span>
+                <span class="experience-meta">🗓️ Jun 2026 – August 2026 &nbsp; 📍 New York, NY</span>
+              </span>
+              <span class="expand-icon" aria-hidden="true">+</span>
+            </button>
+
+            <div class="experience-details">
+              <ul>
+                <li>Created digital artwork and visual assets for client projects.</li>
+                <li>Managed client feedback, revisions, and project deadlines.</li>
+                <li>Delivered creative work tailored to individual project requirements.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="level-badge" aria-label="Level 2">
+            <div class="badge-number">2</div>
+            <span>LEVEL</span>
+          </div>
+        </article>
+
+        <article class="experience-item" data-level="3">
+          <div class="xp-label">1,500 XP</div>
+
+          <div class="experience-card">
+            <button class="experience-toggle" aria-expanded="false">
+              <span class="experience-heading">
+                <strong>Content Manager</strong>
+                <span class="company">Tesoro</span>
+                <span class="experience-meta">Digital Content &amp; 3D Production</span>
+              </span>
+              <span class="expand-icon" aria-hidden="true">+</span>
+            </button>
+
+            <div class="experience-details">
+              <ul>
+                <li>Created 3D animations and assets using Blender.</li>
+                <li>Handled modeling, texturing, and rigging for characters and scenes.</li>
+                <li>Coordinated progress updates and shared deliverables with the team.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="level-badge" aria-label="Level 3">
+            <div class="badge-number">3</div>
+            <span>LEVEL</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SOFTWARE & SKILLS -->
+    <section id="software-skills" class="software-section">
+
+      <div class="design-title software-title section-title">
+        <h2>SOFTWARE &amp; SKILLS</h2>
+        <p>My Creative Toolset</p>
+      </div>
+
+      <div class="software-bubbles">
+
+        <div class="software-bubble bubble-blender">
+          <i class="fa-solid fa-cube"></i>
+          <h3>Blender</h3>
+          <span>3D Modeling</span>
+        </div>
+
+        <div class="software-bubble bubble-unreal">
+          <i class="fa-solid fa-gamepad"></i>
+          <h3>Unreal Engine</h3>
+          <span>Game Development</span>
+        </div>
+
+        <div class="software-bubble bubble-photoshop">
+          <i class="fa-solid fa-palette"></i>
+          <h3>Photoshop</h3>
+          <span>Digital Art</span>
+        </div>
+
+        <div class="software-bubble bubble-html">
+          <i class="fa-brands fa-html5"></i>
+          <h3>HTML</h3>
+          <span>Web Structure</span>
+        </div>
+
+        <div class="software-bubble bubble-css">
+          <i class="fa-brands fa-css3-alt"></i>
+          <h3>CSS</h3>
+          <span>Web Design</span>
+        </div>
+
+        <div class="software-bubble bubble-javascript">
+          <i class="fa-brands fa-js"></i>
+          <h3>JavaScript</h3>
+          <span>Programming</span>
+        </div>
+
+        <div class="software-bubble bubble-github">
+          <i class="fa-brands fa-github"></i>
+          <h3>GitHub</h3>
+          <span>Version Control</span>
+        </div>
+
+        <div class="software-bubble bubble-cad">
+          <i class="fa-solid fa-drafting-compass"></i>
+          <h3>CAD</h3>
+          <span>Technical Design</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+
+      <div class="contact-title section-title">
+        <h2>CONTACT</h2>
+        <p>Send me a message below — I’ll get back to you soon!</p>
+      </div>
+
+      <form action="https://formsubmit.co/8db7826fe744d123d4db35fa577990bc" method="POST">
+
+        <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://chased515.github.io/ChaseDPortfolio/success.html">
+
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" placeholder="Your Message" rows="4" required></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
   <footer>
-    © 2026 Chase DiMarzio. All rights reserved.
+    <h2>Have a Vision? Let’s Build It!</h2>
+
+    <div class="footer-links">
+      <a href="mailto:YOUR_EMAIL@example.com">EMAIL ME</a>
+      <a href="https://www.linkedin.com/in/chase-dimarzio/" target="_blank" rel="noopener">LINKEDIN</a>
+      <a href="files/resume.pdf" target="_blank" rel="noopener">RESUME</a>
+    </div>
+
+    <p>© 2026 — Chase DiMarzio</p>
   </footer>
 
-  <!-- Bottom Banner -->
+  <!-- BOTTOM ANIMATED BANNER -->
   <div class="banner"></div>
 
-  <script>
-const c = document.getElementById('starCanvas'),
-      x = c.getContext('2d'),
-      m = {x:null,y:null},
-      stars = Array.from({length:300},()=>({
-        nx:Math.random(),
-        ny:Math.random(),
-        s:Math.random()*0+1,
-        a:Math.random()*0.5+0.5
-      }));
-
-const resize = () => (c.width = innerWidth, c.height = innerHeight);
-addEventListener('resize', resize); resize();
-
-addEventListener('mousemove', e => (m.x = e.clientX, m.y = e.clientY));
-addEventListener('mouseleave', () => (m.x = m.y = null));
-
-const SHAKE = 1.5, R = 120;
-
-(function draw(t){
-  x.clearRect(0,0,c.width,c.height);
-  t *= 0.005;
-
-  stars.forEach(st => {
-    let X = st.nx * c.width,
-        Y = st.ny * c.height;
-
-    if (m.x != null) {
-      const dx = X - m.x, dy = Y - m.y,
-            d = Math.hypot(dx,dy);
-      if (d < R) {
-        const f = (R - d) / R;
-        X += Math.sin(t + st.nx*10) * SHAKE * f;
-        Y += Math.cos(t + st.ny*10) * SHAKE * f;
-      }
-    }
-
-    x.beginPath();
-    x.arc(X, Y, st.s, 0, Math.PI*2);
-    x.fillStyle = `rgba(120,180,255,${st.a})`;
-    x.fill();
-  });
-
-  requestAnimationFrame(draw);
-})();
-</script>
+  <!-- JAVASCRIPT -->
+  <script src="js/main.js" defer></script>
+  <script src="js/experience.js" defer></script>
 
 </body>
 </html>

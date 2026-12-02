@@ -1,0 +1,176 @@
+
+/* ========================================
+   SOFTWARE & SKILLS SECTION
+======================================== */
+
+.software-section {
+  width: 100%;
+  padding: 40px 20px 70px;
+  box-sizing: border-box;
+}
+
+
+/* ========================================
+   SOFTWARE SECTION HEADING
+======================================== */
+
+/*
+   Uses .design-title from home.css.
+   Only the bottom spacing is customized here.
+*/
+
+.software-title {
+  margin: 0 auto 55px;
+}
+
+
+/* ========================================
+   SOFTWARE BUBBLES
+======================================== */
+
+.software-bubbles {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px 0;
+
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+}
+
+
+/* ========================================
+   INDIVIDUAL BUBBLES
+======================================== */
+
+.software-bubble {
+  position: relative;
+
+  flex: 0 0 145px;
+  width: 145px;
+  height: 145px;
+
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding: 15px;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    145deg,
+    #263d87,
+    #201951 75%
+  );
+
+  border: 3px solid #00b3b3;
+
+  box-shadow:
+    inset 0 0 18px rgba(82, 111, 186, 0.2),
+    0 0 12px rgba(0, 179, 179, 0.15);
+
+  color: #f0f5f7;
+
+  text-align: center;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+
+/* ========================================
+   BUBBLE ICONS
+======================================== */
+
+.software-bubble i {
+  font-size: 2.3rem;
+  color: #b9f2fa;
+  margin-bottom: 10px;
+}
+
+
+/* ========================================
+   BUBBLE TITLES
+======================================== */
+
+.software-bubble h3 {
+  margin: 0 0 6px;
+
+  color: #ffffff;
+
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+
+/* ========================================
+   BUBBLE DESCRIPTIONS
+======================================== */
+
+.software-bubble span {
+  color: #c5e5ed;
+
+  font-size: 0.7rem;
+  line-height: 1.3;
+}
+
+
+/* ========================================
+   BUBBLE HOVER EFFECT
+======================================== */
+
+.software-bubble:hover {
+  transform: translateY(-10px) scale(1.06);
+
+  border-color: #ffe000;
+
+  box-shadow:
+    0 0 25px rgba(0, 179, 179, 0.4),
+    inset 0 0 18px rgba(82, 111, 186, 0.2);
+}
+
+.software-bubble:hover i {
+  color: #ffe000;
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 600px) {
+
+  .software-section {
+    padding: 30px 15px 50px;
+  }
+
+  .software-title {
+    margin-bottom: 36px;
+  }
+
+  .software-bubbles {
+    gap: 18px;
+  }
+
+  .software-bubble {
+    flex: 0 0 135px;
+    width: 135px;
+    height: 135px;
+  }
+
+  .software-bubble i {
+    font-size: 1.9rem;
+  }
+
+}

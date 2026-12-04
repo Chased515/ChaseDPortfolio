@@ -177,7 +177,9 @@ body.game-design-page main {
   position: relative;
   isolation: isolate;
 
+  display: block;
   flex: 0 0 220px;
+
   width: 220px;
   height: 155px;
 
@@ -188,6 +190,10 @@ body.game-design-page main {
   border-radius: 12px;
 
   background: var(--nav);
+
+  color: var(--text);
+  text-decoration: none;
+
   cursor: pointer;
 
   transition:
@@ -210,6 +216,8 @@ body.game-design-page main {
 .game-design-page .project-card img {
   position: relative;
   z-index: 1;
+
+  display: block;
 
   width: 100%;
   height: 100%;
@@ -472,6 +480,8 @@ body.game-design-page main {
   color: var(--text);
   font-family: var(--font-body);
   text-align: left;
+  text-decoration: none;
+
   cursor: pointer;
 
   transition:
@@ -488,6 +498,11 @@ body.game-design-page main {
   outline: none;
 }
 
+.game-design-page .project-list-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
 .game-design-page .project-image {
   position: relative;
   width: 100%;
@@ -497,6 +512,7 @@ body.game-design-page main {
 }
 
 .game-design-page .project-image img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -587,6 +603,8 @@ body.game-design-page main {
 
 /* ========================================
    PROJECT MODAL
+   Retained for compatibility
+   with existing HTML and scripts
 ======================================== */
 
 .game-design-page .project-modal {

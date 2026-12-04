@@ -1,0 +1,396 @@
+
+/* ========================================
+   GAME PROJECT DETAIL PAGE
+======================================== */
+
+.game-project-page {
+  --game-yellow: var(--accent);
+  --game-muted: var(--muted);
+  --game-dark: #303545;
+
+  min-height: 100vh;
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+.project-header {
+  width: 100%;
+  padding: 28px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.project-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transition: color 0.25s ease;
+}
+
+.project-back span {
+  color: var(--game-yellow);
+  font-size: 1.2rem;
+}
+
+.project-back:hover {
+  color: var(--game-yellow);
+}
+
+.project-header-label {
+  color: var(--game-muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+}
+
+
+/* ========================================
+   HERO
+======================================== */
+
+.game-project-hero {
+  padding: 100px 8% 90px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.game-project-hero-content {
+  max-width: 650px;
+}
+
+.game-project-category {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: var(--game-yellow);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.game-project-hero h1 {
+  margin: 0 0 25px;
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  line-height: 0.95;
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  overflow-wrap: anywhere;
+}
+
+.game-project-hero-content > p {
+  max-width: 520px;
+  color: var(--game-muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.game-project-meta {
+  display: flex;
+  gap: 25px;
+  margin-top: 35px;
+  color: var(--game-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.game-project-meta span:first-child {
+  color: var(--game-yellow);
+}
+
+.game-project-hero-image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--game-dark);
+}
+
+.game-project-hero-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+
+/* ========================================
+   CONTENT SECTIONS
+======================================== */
+
+.game-project-section {
+  padding: 75px 8%;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 80px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.game-project-section-heading {
+  position: relative;
+}
+
+.section-number {
+  display: block;
+  margin-bottom: 20px;
+  color: var(--game-yellow);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+.game-project-section-heading h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.game-project-section-content {
+  max-width: 750px;
+}
+
+.game-project-section-content > p {
+  margin: 0;
+  color: var(--game-muted);
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+
+/* ========================================
+   DETAIL LISTS
+======================================== */
+
+.project-detail-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-detail-item {
+  display: grid;
+  grid-template-columns: 45px 1fr;
+  gap: 20px;
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.project-detail-item:first-child {
+  padding-top: 0;
+}
+
+.project-detail-number {
+  color: var(--game-yellow);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.project-detail-item p {
+  margin: 0;
+  color: var(--game-muted);
+  line-height: 1.8;
+}
+
+
+/* ========================================
+   TOOLS & SOFTWARE
+======================================== */
+
+.project-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.project-tool-tag {
+  padding: 12px 18px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 4px;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.project-tool-tag:hover {
+  border-color: var(--game-yellow);
+  color: var(--game-yellow);
+}
+
+
+/* ========================================
+   PROJECT GALLERY
+======================================== */
+
+.game-project-gallery {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.project-gallery-item {
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--game-dark);
+}
+
+.project-gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.project-gallery-item:hover img {
+  transform: scale(1.04);
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.game-project-footer {
+  padding: 65px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.game-project-footer > span {
+  color: var(--game-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.game-project-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  transition: color 0.25s ease;
+}
+
+.game-project-footer a span {
+  color: var(--game-yellow);
+  font-size: 1.1rem;
+}
+
+.game-project-footer a:hover {
+  color: var(--game-yellow);
+}
+
+
+/* ========================================
+   NOT FOUND
+======================================== */
+
+#project-not-found {
+  padding: 120px 8%;
+  text-align: center;
+}
+
+#project-not-found h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+
+#project-not-found p {
+  color: var(--game-muted);
+}
+
+#project-not-found a {
+  display: inline-block;
+  margin-top: 25px;
+  color: var(--game-yellow);
+  text-decoration: none;
+  font-weight: 800;
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 850px) {
+
+  .game-project-hero {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 75px 6%;
+  }
+
+  .game-project-section {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 60px 6%;
+  }
+
+  .game-project-gallery {
+    grid-column: auto;
+  }
+
+}
+
+
+@media (max-width: 550px) {
+
+  .project-header {
+    padding: 22px 5%;
+  }
+
+  .project-header-label {
+    display: none;
+  }
+
+  .game-project-hero {
+    padding: 60px 5%;
+  }
+
+  .game-project-hero h1 {
+    font-size: 3rem;
+  }
+
+  .game-project-meta {
+    flex-wrap: wrap;
+  }
+
+  .game-project-section {
+    padding: 45px 5%;
+  }
+
+  .game-project-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .game-project-footer {
+    padding: 45px 5%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+}

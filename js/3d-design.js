@@ -17,25 +17,29 @@ window.artworkCollections = {
 
     {
       title: "Skidder",
-      description: "A stylized character design featuring custom proportions, detailed modeling, and a distinctive visual personality.",
+      description: "A custom 3D robot featuring hand-painted textures, detailed modeling, and a rigged skeleton.",
+      programs: ["Blender"],
       image: "files/images/3DDesign/Skid.PNG"
     },
 
     {
       title: "Low-Poly Character",
-      description: "A low-poly character sculpt exploring simplified geometry, stylized anatomy, and clean 3D forms.",
+      description: "A stylized low-poly character with hand-painted textures and a rigged skeleton.",
+      programs: ["Blender"],
       image: "files/images/3DDesign/LPGirl.png"
     },
 
     {
       title: "Roxana",
-      description: "A stylized 3D character featuring expressive design, unique proportions, and carefully developed forms.",
+      description: "A stylized 3D character featuring a complete rig, shape-keys and high detailed design.",
+      programs: ["Maya", "Substance Painter"],
       image: "files/images/3DDesign/Rox.PNG"
     },
 
     {
       title: "High-Poly Character",
-      description: "A detailed character modeling project focused on high-resolution sculpting, anatomy, and surface detail.",
+      description: "A high-resolution character sculpt showcasing anatomy and intricate surface details.",
+      programs: ["Blender"],
       image: "files/images/3DDesign/HPGirl.PNG"
     }
 
@@ -50,37 +54,43 @@ window.artworkCollections = {
 
     {
       title: "Earth",
-      description: "A 3D environment project exploring planetary forms, surface details, and large-scale scene presentation.",
+      description: "A 3D planetary animation featuring detailed surface textures and educational presentation.",
+      programs: ["Blender"],
       image: "files/images/3DDesign/Earth.PNG"
     },
 
     {
-      title: "Interior Modeling",
-      description: "An architectural visualization project exploring structural design, spatial composition, and environmental modeling.",
+      title: "Modular-Kit Modeling",
+      description: "An architectural environment featuring a modular kit and game-ready integration.",
+      programs: ["Blender", "Godot"],
       image: "files/images/3DDesign/flipsight.png"
     },
 
     {
       title: "Traincar Interior",
-      description: "A detailed train interior modeling project exploring transportation design, interior structures, and mechanical components.",
+      description: "A game-ready traincar interior featuring a modular kit and game-ready integration.",
+      programs: ["Maya", "Substance Painter", "Unity"],
       image: "files/images/3DDesign/Train.PNG"
     },
 
     {
       title: "Sci-Fi Scene",
-      description: "A futuristic 3D environment exploring science-fiction architecture, mechanical structures, and detailed scene composition.",
+      description: "A futuristic environment featuring science-fiction architecture and mechanical structures.",
+      programs: ["Maya", "Substance Painter", "Unity"],
       image: "files/images/3DDesign/Sci-Fi.png"
     },
 
     {
       title: "Canned Life",
-      description: "A product and environment modeling exercise focused on proportions, cylindrical geometry, and clean object presentation.",
+      description: "A stylized vintage animation with VFX post production for a polished presentation.",
+      programs: ["Blender", "After Effects"],
       image: "files/images/3DDesign/Can.PNG"
     },
 
     {
       title: "Environmental Scene",
-      description: "A structural environment modeling project exploring architectural forms, construction elements, and geometric composition.",
+      description: "A game-ready landscape featuring organic forms, mesh optimization and texture baking.",
+      programs: ["Maya", "Substance Painter", "Unity"],
       image: "files/images/3DDesign/Bridge.PNG"
     }
 
@@ -95,50 +105,56 @@ window.artworkCollections = {
 
     {
       title: "Axe",
-      description: "A detailed 3D weapon prop featuring modeled geometry, defined edges, and a distinctive silhouette.",
+      description: "A detailed weapon prop showcasing hard-surface modeling, texturing, and baking.",
+      programs: ["Maya", "Substance Painter", "Unity"],
       image: "files/images/3DDesign/Axe.jpg"
     },
 
     {
       title: "Tiki",
-      description: "A stylized island-inspired 3D asset featuring natural forms, decorative details, and distinctive visual design.",
+      description: "A stylized island-inspired asset featuring blender node texturing and mesh baking.",
+      programs: ["Blender", "Godot"],
       image: "files/images/3DDesign/Isle.PNG"
     },
 
     {
       title: "Bush",
-      description: "A stylized vegetation modeling project focused on organic shapes, foliage design, and optimized low-poly assets.",
+      description: "A stylized vegetation asset featuring detailed foliage and optimized low-poly geometry.",
+      programs: ["Blender", "Unreal Engine"],
       image: "files/images/3DDesign/LeafbushLP.png"
     },
 
     {
       title: "Sci-Fi Trimsheet",
-      description: "A futuristic hard-surface modeling project featuring mechanical forms, intricate geometry, and science-fiction design elements.",
+      description: "A futuristic hard-surface asset featuring mechanical forms and intricate details.",
+      programs: ["Blender", "Godot"],
       image: "files/images/3DDesign/Sci-fi-2.PNG"
     },
 
     {
       title: "MIDI Keyboard",
-      description: "A detailed 3D mechanical modeling project showcasing custom-designed components and rendered hard-surface geometry.",
+      description: "A detailed MIDI keyboard model showcasing hard-surface geometry and product rendering.",
+      programs: ["Maya"],
       image: "files/images/3DDesign/Chase_Midi_Render.jpg"
     },
 
     {
       title: "Bucket Bot",
-      description: "A stylized mechanical robot design featuring a bucket-inspired form and custom modeled components.",
+      description: "A stylized mechanical robot animation featuring high detailed texturing andk keyframing.",
+      programs: ["Maya", "Substance Painter"],
       image: "files/images/3DDesign/BucketBot.PNG"
     },
 
     {
       title: "Chesterfield Couch",
-      description: "A 3D furniture modeling project exploring soft forms, proportions, and the construction of upholstered surfaces.",
+      description: "A 3D furniture model featuring upholstered surfaces and refined proportions.",
+      programs: ["Blender", "Godot"],
       image: "files/images/3DDesign/couch.png"
     }
 
   ]
 
 };
-
 
 /* ========================================
    PAGE INITIALIZATION
@@ -324,6 +340,7 @@ document.addEventListener("DOMContentLoaded", () => {
       card.dataset.category = project.category;
       card.dataset.title = project.title;
       card.dataset.description = project.description;
+      card.dataset.programs = JSON.stringify(project.programs || []);
 
       const image = document.createElement("img");
 
@@ -651,6 +668,36 @@ document.addEventListener("DOMContentLoaded", () => {
     if (modalDescription) {
       modalDescription.textContent =
         card.dataset.description || "Project details coming soon.";
+    }
+
+    // Create/update the Programs Used section in the project popup.
+    let modalPrograms = modal.querySelector("#modal-programs");
+
+    if (!modalPrograms && modalDescription) {
+      modalPrograms = document.createElement("p");
+      modalPrograms.id = "modal-programs";
+      modalPrograms.className = "modal-programs";
+      modalDescription.insertAdjacentElement("afterend", modalPrograms);
+    }
+
+    if (modalPrograms) {
+      let programs = [];
+
+      try {
+        programs = JSON.parse(card.dataset.programs || "[]");
+      } catch (error) {
+        programs = [];
+      }
+
+      modalPrograms.textContent = programs.length
+        ? `Programs Used: ${programs.join(" • ")}`
+        : "";
+
+      modalPrograms.style.display = programs.length ? "block" : "none";
+      modalPrograms.style.color = "#FFD700";
+      modalPrograms.style.fontSize = "13px";
+      modalPrograms.style.lineHeight = "1.6";
+      modalPrograms.style.marginTop = "12px";
     }
 
     if (modalImage && image) {

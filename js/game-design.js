@@ -1,7 +1,6 @@
 
 /* ========================================
    GAME DESIGN PROJECT DATA
-   Edit project information here.
 ======================================== */
 
 const projects = [
@@ -11,47 +10,190 @@ const projects = [
     category: "Environment Design",
     description:
       "A futuristic gameplay experience featuring interactive systems and fast-paced mechanics.",
-    image: "files/images/GameDesign/FlipSight.png"
+    image: "files/images/GameDesign/FlipSight.png",
+    page: "game-htmls/flipsight.html",
+
+    overview:
+      "FLIPSIGHT is a futuristic game project exploring environmental design, interactive systems, and player experience.",
+
+    role: [
+      "Add your specific responsibilities on FLIPSIGHT.",
+      "Describe the environments, assets, or systems you personally developed."
+    ],
+
+    development: [
+      "Describe your development process.",
+      "Explain how you approached the environment design and gameplay elements."
+    ],
+
+    tools: ["Add software and tools used"],
+
+    challenges: [
+      "Describe a challenge you encountered during development.",
+      "Explain how you approached solving it."
+    ],
+
+    gallery: []
   },
+
   {
     title: "One Candle Left",
     year: "2026",
     category: "FIRST PERSON SHOOTER",
     description:
       "An atmospheric environment featuring detailed landscapes and environmental storytelling.",
-    image: "files/images/GameDesign/OneCandle.png"
+    image: "files/images/GameDesign/OneCandle.png",
+    page: "game-htmls/onecandeleft.html",
+
+    overview:
+      "One Candle Left is a first-person shooter project focused on atmospheric environments and environmental storytelling.",
+
+    role: [
+      "Add your responsibilities on the project.",
+      "Describe the environments, level design, or gameplay elements you contributed."
+    ],
+
+    development: [
+      "Explain how you developed the environments.",
+      "Describe your approach to atmosphere, lighting, and environmental storytelling."
+    ],
+
+    tools: ["Add software and tools used"],
+
+    challenges: [
+      "Describe a challenge encountered during development.",
+      "Explain how you resolved it."
+    ],
+
+    gallery: []
   },
+
   {
     title: "Right Place, Wrong Person",
     year: "2026",
-    category: "Puzzle game",
+    category: "Puzzle Game",
     description:
       "Character concepts and visual assets created for a fictional game project.",
-    image: "files/images/GameDesign/Right.png"
+    image: "files/images/GameDesign/Right.png",
+    page: "game-htmls/rpwp.html",
+
+    overview:
+      "Right Place, Wrong Person is a puzzle game project exploring character concepts, visual design, and interactive gameplay.",
+
+    role: [
+      "Add your specific responsibilities.",
+      "Describe the characters, assets, or gameplay systems you created."
+    ],
+
+    development: [
+      "Explain your design process.",
+      "Describe how you developed the visual assets and game concepts."
+    ],
+
+    tools: ["Add software and tools used"],
+
+    challenges: [
+      "Describe a challenge encountered during development.",
+      "Explain how you approached solving it."
+    ],
+
+    gallery: []
   },
+
   {
     title: "Something In The Light",
     year: "2024",
     category: "Gameplay Systems",
     description:
       "An experimental game mechanic focused on gravity manipulation and player movement.",
-    image: "files/images/GameDesign/SITL.png"
+    image: "files/images/GameDesign/SITL.png",
+    page: "game-htmls/sith.html",
+
+    overview:
+      "Something In The Light is an experimental gameplay project centered around gravity manipulation and player movement.",
+
+    role: [
+      "Describe your role in developing the gravity mechanics.",
+      "List the gameplay systems and features you personally implemented."
+    ],
+
+    development: [
+      "Explain how the gravity mechanics function.",
+      "Describe how player movement and interactions were developed."
+    ],
+
+    tools: ["Add software and tools used"],
+
+    challenges: [
+      "Describe a technical or gameplay challenge.",
+      "Explain how you tested and refined the mechanics."
+    ],
+
+    gallery: []
   },
+
   {
     title: "Yume Nikki GBC",
     year: "2024",
     category: "Console Demake",
     description:
       "A level design project exploring environmental layouts and player exploration.",
-    image: "files/images/GameDesign/Yume.png"
+    image: "files/images/GameDesign/Yume.png",
+    page: "game-htmls/yume.html",
+
+    overview:
+      "Yume Nikki GBC is a console demake project exploring how an existing game concept could be adapted to a Game Boy Color-inspired experience.",
+
+    role: [
+      "Describe your contributions to the demake.",
+      "Explain your involvement in level design, visuals, and gameplay adaptation."
+    ],
+
+    development: [
+      "Describe how you approached the Game Boy Color visual limitations.",
+      "Explain how you developed the environments and player exploration."
+    ],
+
+    tools: ["Add software and tools used"],
+
+    challenges: [
+      "Describe the challenges of adapting the experience.",
+      "Explain how you approached the technical or design limitations."
+    ],
+
+    gallery: []
   },
+
   {
     title: "Other Projects",
     year: "2023",
-    category: "Assorted Assets",
+    category: "Assorted Games",
     description:
       "A collection of modular objects and visual assets designed for interactive environments.",
-    image: "files/images/GameDesign/other.png"
+    image: "files/images/GameDesign/other.png",
+    page: "game-htmls/other.html",
+
+    overview:
+      "A collection of smaller game development projects, experiments, and interactive design work.",
+
+    role: [
+      "Describe the projects included in this collection.",
+      "Highlight your individual contributions to each project."
+    ],
+
+    development: [
+      "Describe the different development processes and techniques explored.",
+      "Highlight notable assets, mechanics, or experiments."
+    ],
+
+    tools: ["Add software and tools used"],
+
+    challenges: [
+      "Describe some of the challenges across these projects.",
+      "Highlight what you learned from these experiences."
+    ],
+
+    gallery: []
   }
 ];
 
@@ -66,30 +208,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const projectGrid = document.getElementById("project-grid");
   const projectCount = document.getElementById("project-count");
 
-  const modal = document.getElementById("project-modal");
-  const modalTitle = document.getElementById("modal-title");
-  const modalDescription = document.getElementById("modal-description");
-  const modalImage = document.getElementById("artwork-modal-image");
-
-  const closeButtons = document.querySelectorAll("[data-close-modal]");
-  const modalPrev = document.getElementById("modal-image-prev");
-  const modalNext = document.getElementById("modal-image-next");
-
   const leftArrow = document.querySelector(".gallery-arrow-left");
   const rightArrow = document.querySelector(".gallery-arrow-right");
 
 
   /* ========================================
-     PROJECT CARD GENERATION
-======================================== */
+     CAROUSEL CARD GENERATION
+  ======================================== */
 
-  function createCarouselCard(project, index) {
+  function createCarouselCard(project) {
 
-    const card = document.createElement("button");
+    const card = document.createElement("a");
 
-    card.type = "button";
     card.className = "project-card";
-    card.dataset.index = index;
+    card.href = project.page;
 
     card.setAttribute("aria-label", `View ${project.title}`);
 
@@ -109,40 +241,61 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  function createGridCard(project, index) {
+  /* ========================================
+     PROJECT GRID CARD GENERATION
+  ======================================== */
 
-    const card = document.createElement("button");
+  function createGridCard(project) {
 
-    card.type = "button";
+    const card = document.createElement("a");
+
     card.className = "project-list-card";
-    card.dataset.index = index;
+    card.href = project.page;
 
     card.setAttribute("aria-label", `Explore ${project.title}`);
 
     card.innerHTML = `
       <div class="project-image">
+
         <img
           src="${project.image}"
           alt="${project.title}"
           loading="lazy">
+
       </div>
 
       <div class="project-card-info">
 
         <div class="project-card-top">
-          <span class="project-card-category">${project.category}</span>
-          <span class="project-card-year">${project.year}</span>
+
+          <span class="project-card-category">
+            ${project.category}
+          </span>
+
+          <span class="project-card-year">
+            ${project.year}
+          </span>
+
         </div>
 
-        <h3 class="project-card-title">${project.title}</h3>
+        <h3 class="project-card-title">
+          ${project.title}
+        </h3>
 
         <p class="project-card-description">
           ${project.description}
         </p>
 
         <div class="project-card-bottom">
-          <span class="project-card-link">EXPLORE PROJECT</span>
-          <span class="project-card-arrow" aria-hidden="true">↗</span>
+
+          <span class="project-card-link">
+            EXPLORE PROJECT
+          </span>
+
+          <span class="project-card-arrow" aria-hidden="true">
+            ↗
+          </span>
+
         </div>
 
       </div>
@@ -152,23 +305,33 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
+  /* ========================================
+     RENDER PROJECTS
+  ======================================== */
+
   function renderProjects() {
 
     if (gallery) {
+
       gallery.replaceChildren(
         ...projects.map(createCarouselCard)
       );
+
     }
 
     if (projectGrid) {
+
       projectGrid.replaceChildren(
         ...projects.map(createGridCard)
       );
+
     }
 
     if (projectCount) {
+
       projectCount.textContent =
         `${String(projects.length).padStart(2, "0")} PROJECTS`;
+
     }
 
   }
@@ -177,122 +340,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* ========================================
-     SHARED PROJECT MODAL
-======================================== */
-
-  let currentProjectIndex = 0;
-
-  function openModal() {
-
-    if (!modal) return;
-
-    modal.classList.add("is-open");
-    modal.setAttribute("aria-hidden", "false");
-
-    document.body.classList.add("modal-open");
-
-  }
-
-
-  function updateModal() {
-
-    const project = projects[currentProjectIndex];
-
-    if (!project) return;
-
-    modalTitle.textContent = project.title;
-    modalDescription.textContent = project.description;
-
-    modalImage.src = project.image;
-    modalImage.alt = project.title;
-
-    // The current projects each have one image.
-    modalPrev.hidden = true;
-    modalNext.hidden = true;
-
-  }
-
-
-  function openProject(index) {
-
-    if (!projects[index] || !modal) return;
-
-    currentProjectIndex = index;
-
-    updateModal();
-    openModal();
-
-  }
-
-
-  function closeModal() {
-
-    if (!modal) return;
-
-    modal.classList.remove("is-open");
-    modal.setAttribute("aria-hidden", "true");
-
-    document.body.classList.remove("modal-open");
-
-  }
-
-
-  // Shared modal API for other scripts if needed.
-  window.GameDesignModal = {
-    openProject,
-    closeModal
-  };
-
-
-  /* ========================================
-     PROJECT CARD EVENTS
-======================================== */
-
-  function handleProjectClick(event) {
-
-    const card = event.target.closest(
-      ".project-card, .project-list-card"
-    );
-
-    if (!card) return;
-
-    // Ignore clicks outside the original carousel cards.
-    const index = Number(card.dataset.index);
-
-    if (!Number.isInteger(index)) return;
-
-    openProject(index);
-
-  }
-
-
-  gallery?.addEventListener("click", handleProjectClick);
-  projectGrid?.addEventListener("click", handleProjectClick);
-
-
-  /* ========================================
-     MODAL CLOSE EVENTS
-======================================== */
-
-  closeButtons.forEach(button => {
-    button.addEventListener("click", closeModal);
-  });
-
-
-  document.addEventListener("keydown", event => {
-
-    if (!modal?.classList.contains("is-open")) return;
-
-    if (event.key === "Escape") {
-      closeModal();
-    }
-
-  });
-
-
-  /* ========================================
      INFINITE CAROUSEL
-======================================== */
+  ======================================== */
 
   if (!gallery || !projects.length) return;
 
@@ -306,6 +355,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const originalCards = Array.from(gallery.children);
   const cloneSets = [];
+
 
   function createCloneSet() {
 
@@ -370,8 +420,10 @@ document.addEventListener("DOMContentLoaded", () => {
       gallery.scrollWidth < requiredWidth &&
       safety < 20
     ) {
+
       createCloneSet();
       safety++;
+
     }
 
     measureGallery();
@@ -419,8 +471,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* ========================================
-     WAIT FOR IMAGES BEFORE MEASURING
-======================================== */
+     WAIT FOR IMAGES
+  ======================================== */
 
   function waitForImages() {
 
@@ -459,7 +511,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ========================================
      RESIZE HANDLING
-======================================== */
+  ======================================== */
 
   let resizeFrame = null;
 
@@ -470,8 +522,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     resizeFrame = requestAnimationFrame(() => {
+
       fillGallery();
       resizeFrame = null;
+
     });
 
   });
@@ -479,7 +533,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ========================================
      CAROUSEL ARROW CONTROLS
-======================================== */
+  ======================================== */
 
   function setupArrow(button, newDirection) {
 
@@ -494,14 +548,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-    ["pointerup", "pointerleave", "pointercancel", "lostpointercapture"]
-      .forEach(eventName => {
+    [
+      "pointerup",
+      "pointerleave",
+      "pointercancel",
+      "lostpointercapture"
+    ].forEach(eventName => {
 
-        button.addEventListener(eventName, () => {
-          gallerySpeed = 30;
-        });
+      button.addEventListener(eventName, () => {
+
+        gallerySpeed = 30;
 
       });
+
+    });
 
   }
 

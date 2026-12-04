@@ -1016,7 +1016,6 @@ body.modal-open {
 }
 
 
-
 /* ========================================
    REDUCED MOTION
 ======================================== */
@@ -1104,4 +1103,30 @@ body.modal-open {
   .modal-image-next {
     right: 5px;
   }
+}
+
+
+/* ========================================
+   PROGRAMS USED TEXT
+======================================== */
+
+/* Shared spacing and typography */
+.artwork-card-programs,
+.modal-programs {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+/* Label matches the project heading color */
+.artwork-card-info .programs-label,
+.modal-panel .programs-label {
+  color: var(--muted);
+}
+
+/* Actual software names remain yellow */
+.artwork-card-info .programs-list,
+.modal-panel .programs-list {
+  color: var(--three-d-yellow);
 }
